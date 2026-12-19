@@ -5,7 +5,7 @@ $Descr A3 16535 11693
 encoding utf-8
 Sheet 1 1
 Title "16up"
-Date "2026-11-18"
+Date "2026-12-19"
 Rev "4git"
 Comp "SukkoPera & The Folks From The Plus/4 World Forum"
 Comment1 "Licensed under CC BY-NC-SA 4.0"
@@ -2039,12 +2039,12 @@ U 1 1 6B4E4C11
 P 14445 8405
 AR Path="/6B4C457C/6B4E4C11" Ref="JP?"  Part="1" 
 AR Path="/6B4E4C11" Ref="JP3"  Part="1" 
-F 0 "JP3" V 14491 8492 50  0000 L CNN
-F 1 "JMP_TXD_SEL" V 14400 8492 50  0000 L CNN
+F 0 "JP3" V 14399 8492 50  0000 L CNN
+F 1 "JMP_TXD_SEL" V 14490 8492 50  0000 L CNN
 F 2 "Jumper:SolderJumper-3_P1.3mm_Open_RoundedPad1.0x1.5mm" H 14445 8405 50  0001 C CNN
 F 3 "~" H 14445 8405 50  0001 C CNN
 	1    14445 8405
-	0    -1   -1   0   
+	0    -1   1    0   
 $EndComp
 Wire Wire Line
 	14595 8405 15075 8405
@@ -2065,6 +2065,30 @@ Text Notes 12490 9535 0    50   ~ 0
 All of the different ACIA chips I've tried seem to\nproduce a rather noisy TX signal, so let's put these\ntwo spare gates to some use and buffer it, but still\nallow using the original signal via the jumper.\n\nThis makes more sense if U4 is replaced with a\n74HCT14 (Hex Schmitt Trigger Inverter)
 Text Label 12060 7960 0    50   ~ 0
 txd_ttl
+Text Label 3175 6290 0    50   ~ 0
+q-
+Text Label 3175 5865 0    50   ~ 0
+q+
+$Comp
+L Connector:Barrel_Jack_Switch CN5
+U 1 1 6B2B094E
+P 4180 10075
+F 0 "CN5" H 4237 10392 50  0000 C CNN
+F 1 "BARREL_JACK_9VAC" H 4237 10301 50  0000 C CNN
+F 2 "Connector_BarrelJack:BarrelJack_Horizontal" H 4230 10035 50  0001 C CNN
+F 3 "~" H 4230 10035 50  0001 C CNN
+	1    4180 10075
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	4480 9975 4730 9975
+Wire Wire Line
+	4480 10175 4730 10175
+NoConn ~ 4480 10075
+Text Label 4730 9975 2    50   ~ 0
++9v
+Text Label 4730 10175 2    50   ~ 0
+-9v
 Wire Bus Line
 	8500 2395 8500 2695
 Wire Bus Line
